@@ -45,4 +45,4 @@ JSON measurements are written beneath ignored `.local/`; the JSON test report is
 
 For the demo, pair `device-pages.spec.ts` with the **Faults** and **ACK** tabs to explain why acknowledgment does not clear a process condition. Pair the rejection case with **Trends** to show retained readings aging instead of silently becoming zero. Neither clock-driven checks nor narrow viewports validate physical equipment, a cellular network, industrial timing guarantees or target HMI firmware.
 
-[Test inventory](../README.md) · [Full assessment](../../docs/TEST_RELEVANCE.md) · [Root navigation](../../README.md)
+[Test inventory](../README.md) · [Root navigation](../../README.md)

@@ -26,7 +26,7 @@ tests/
 └── e2e/                            Browser interactions and layout; see its README
 ```
 
-The maintained suite has **eight Vitest files containing 100 cases** and **two Playwright files containing 17 browser cases**. Parameterized cases count separately. Renaming files did not remove or consolidate assertions.
+The maintained suite has **eight Vitest files containing 101 cases** and **two Playwright files containing 17 browser cases**. Parameterized cases count separately. Renaming files did not remove or consolidate assertions.
 
 | File | Assessment after this cleanup | Why it remains maintained |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ The maintained suite has **eight Vitest files containing 100 cases** and **two P
 | `e2e/studio.spec.ts` | Relevant; wording clarified | Controls update **simulated** telemetry; browser flows exercise the visible application. |
 | `e2e/device-pages.spec.ts` | Relevant | Device navigation, ACK, retained trends, standby and responsive pages share central state. |
 
-See [the full relevance assessment](../docs/TEST_RELEVANCE.md) for baseline findings, layered overlap and coverage gaps. No file was classified obsolete and no test was deleted.
+The suite map above links each test file to its responsibility. Historical checkpoint counts are summarized in [engineering history](../docs/ENGINEERING_HISTORY.md); current verification is recorded in [validation](../docs/DEMO_VALIDATION.md).
 
 ## Running the suites
 

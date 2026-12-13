@@ -41,6 +41,8 @@ jobs:
           package-manager-cache: false
       - name: Install dependencies from the committed lockfile
         run: npm ci
+      - name: Audit all dependencies
+        run: npm run audit:dependencies
       - name: Validate workflow contracts and immutable action references
         run: npm run verify:workflows
       - name: Check TypeScript

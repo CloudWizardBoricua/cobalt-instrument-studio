@@ -2,7 +2,7 @@
 
 Fall 2026 · repository polishing sprint
 
-All ten maintained TypeScript test files were read alongside current engine/components, build scripts and workflow configuration. The inventory contains eight Vitest files with 100 parameterized cases and two Playwright files with 17 browser cases. All remain maintained; no test was deleted. [Test navigation](../tests/README.md) links each suite to its feature.
+All ten maintained TypeScript test files were read alongside current engine/components, build scripts and workflow configuration. The inventory contains eight Vitest files with 101 parameterized cases and two Playwright files with 17 browser cases. All remain maintained; no test was deleted. [Test navigation](../tests/README.md) links each suite to its feature.
 
 ## Assessment and rename map
 

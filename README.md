@@ -100,6 +100,7 @@ Open the local address Vite prints in the terminal. The simulator needs no datab
 | Command | Purpose |
 | --- | --- |
 | `npm run typecheck` | Check TypeScript types. |
+| `npm run audit:dependencies` | Check all dependencies for high/critical advisories. |
 | `npm run verify:paths` | Check exact-case source imports and filename collisions. |
 | `npm run test:ci` | Run the unit suite and write a local JSON result. |
 | `npm run verify:workflows` | Validate workflow contracts and action references. |
@@ -138,43 +139,17 @@ flowchart LR
 
 Canonical units are rpm, psi, degrees Fahrenheit, volts and percent. Metric conversion happens during rendering. History is capped at 240 samples and events at 100. Read the [engine guide](src/engine/README.md) for module responsibilities.
 
-## Repository navigation
-
-```text
-cobalt-instrument-studio/
-├── src/
-│   ├── App.tsx          # Session state and application layout
-│   ├── components/      # Dashboard, diagnostics and device workspace
-│   ├── engine/          # Simulation, telemetry, alarms and display layouts
-│   └── styles/          # Theme, responsive layouts and device styling
-├── tests/               # Unit suites and browser flows
-├── scripts/             # Build, verification, report and release helpers
-├── public/              # Static favicon and report downloads
-├── docs/                # Architecture, screenshots and evidence
-└── .github/             # CI, Pages, releases and contribution templates
-```
-
-| Explore | Start here |
-| --- | --- |
-| Understand the implementation | [Source](src/README.md) · [Engine](src/engine/README.md) · [Components](src/components/README.md) · [Styles](src/styles/README.md) |
-| Understand the tests | [Test guide](tests/README.md) · [Browser checks](tests/e2e/README.md) · [Test relevance](docs/TEST_RELEVANCE.md) |
-| Build and publish | [Scripts](scripts/README.md) · [Automation guide](.github/GUIDE.md) · [Deployment](docs/DEPLOYMENT.md) |
-| Find reports and captures | [Documentation index](docs/README.md) · [Assets](docs/assets/README.md) · [Public files](public/README.md) |
-| Review the polish checkpoint | [Repository audit](docs/REPOSITORY_AUDIT.md) · [Rename map](docs/DEMO_POLISH_PLAN.md) · [Validation](docs/DEMO_VALIDATION.md) |
-
-Directory guides provide diagrams, annotated trees and local context. The `.github` directory uses `GUIDE.md` so GitHub displays this project README on the repository homepage.
-
 ## Validation evidence
 
-The recorded repository-polish checkpoint passed **100 unit tests**, **17 browser tests**, both hosting builds and **12 static verification groups per hosting base**. These are recorded results; the CI badge above links to main's workflow status.
+The recorded repository-polish checkpoint passed **101 unit tests**, **17 browser tests**, both hosting builds and **12 static verification groups per hosting base**. These are recorded results; the CI badge above links to main's workflow status.
 
-[Full validation and limitations](docs/DEMO_VALIDATION.md) · [Test assessment](docs/TEST_RELEVANCE.md) · [Usability review](docs/DEMO_USABILITY.md) · [Security review](docs/SECURITY_REVIEW.md)
+[Test guide](tests/README.md) · [Validation and limitations](docs/DEMO_VALIDATION.md) · [Architecture and history](docs/ENGINEERING_HISTORY.md) · [Usability review](docs/DEMO_USABILITY.md) · [Security policy](SECURITY.md)
 
 ## Development and release workflow
 
 Pull requests and main pushes run CI verification. GitHub Pages deploys the validated artifact from a successful main CI run; Netlify independently rebuilds the repository. Both serve the static simulator at their configured hosting bases.
 
-The [deployment guide](docs/DEPLOYMENT.md) covers publication. The [workflow guide](.github/workflows/README.md) explains CI, artifact retention and tagged releases. Build commands and public report paths are shared with the existing release process.
+See the [deployment guide](docs/DEPLOYMENT.md) for hosting and report downloads and the [workflow guide](.github/workflows/README.md) for CI, verified artifact handling and releases.
 
 ## Production roadmap
 
@@ -182,7 +157,7 @@ The next proposed direction is an offline-capable industrial-PC HMI with a local
 
 The current simulator has no hardware driver, backend, authentication service or production certification. Hardware qualification and safety functions remain separate engineering responsibilities.
 
-[Proposed HMI architecture](docs/HMI_ARCHITECTURE.md) · [Phased engineering roadmap](docs/ROADMAP.md)
+[Proposed HMI architecture](docs/HMI_ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Reports and publication evidence
 
@@ -192,8 +167,8 @@ The current simulator has no hardware driver, backend, authentication service or
 | Published v0.2.0 release | [Release notes and assets](https://github.com/CloudWizardBoricua/cobalt-instrument-studio/releases/tag/v0.2.0) |
 | Released reports | [PDF](https://github.com/CloudWizardBoricua/cobalt-instrument-studio/releases/download/v0.2.0/Cobalt_Engineering_Report.pdf) · [DOCX](https://github.com/CloudWizardBoricua/cobalt-instrument-studio/releases/download/v0.2.0/Cobalt_Engineering_Report.docx) |
 | Release verification | [Static archive](https://github.com/CloudWizardBoricua/cobalt-instrument-studio/releases/download/v0.2.0/Cobalt_Static_Build_v0.2.0.tar.gz) · [Manifest](https://github.com/CloudWizardBoricua/cobalt-instrument-studio/releases/download/v0.2.0/release-manifest.json) · [SHA-256 checksums](https://github.com/CloudWizardBoricua/cobalt-instrument-studio/releases/download/v0.2.0/SHA256SUMS.txt) |
-| Project history | [Changelog](CHANGELOG.md) · [DevOps handoff and historical receipts](docs/DEVOPS_HANDOFF.md) |
+| Project history | [Changelog](CHANGELOG.md) · [Engineering history](docs/ENGINEERING_HISTORY.md) · [Release verification](docs/DEVOPS_HANDOFF.md) |
 
 Reports preserve the reviewed v0.2.0 engineering checkpoint; they do not reflect the current simulation session. The [report source](docs/report-source.json) and [report builder](scripts/build-report.py) are included in the repository.
 
-No project license has been selected. Dependency licenses remain applicable.
+Released under the [MIT License](LICENSE). Third-party dependencies remain subject to their own licenses.

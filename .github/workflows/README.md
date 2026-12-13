@@ -41,6 +41,6 @@ npm run test:e2e
 npm run verify:static -- --skip-build
 ```
 
-Local success does not establish a hosted execution. [Current audit](../../docs/REPOSITORY_AUDIT.md) distinguishes fresh baseline GitHub runs, older receipts and this branch's local checks. Netlify independently rebuilds main with `netlify.toml`; it does not consume this CI artifact or inherit the Pages gate.
+Local success does not establish a hosted execution. [Current validation](../../docs/DEMO_VALIDATION.md) distinguishes local results from historical hosted receipts. Netlify independently rebuilds main with `netlify.toml`; it does not consume this CI artifact or inherit the Pages gate.
 
 Demo talking point: this is software delivery evidence for a simulated HMI. Its hash checks protect artifact consistency; they are not hardware qualification, field calibration or proof of equipment safety.
