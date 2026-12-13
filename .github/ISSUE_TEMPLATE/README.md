@@ -17,7 +17,7 @@ ISSUE_TEMPLATE/
 └── feature_request.yml  # Problem, proposed benefit and acceptance boundaries
 ```
 
-The bug form supports the deterministic paths in [engine code](../../src/engine/README.md) and the feature tests described in [test relevance](../../docs/TEST_RELEVANCE.md). Attach evidence containing only simulated data and review screenshots before publishing them. The feature form explicitly asks for production limitations, helping separate current functionality from the [proposed HMI roadmap](../../docs/ROADMAP.md).
+The bug form supports the deterministic paths in [engine code](../../src/engine/README.md) and the feature suites described in [test navigation](../../tests/README.md). Attach evidence containing only simulated data and review screenshots before publishing them. The feature form explicitly asks for production limitations, helping separate current functionality from the [proposed HMI roadmap](../../docs/ROADMAP.md).
 
 No application command runs from these forms. From the project root, use `npm test` for model regressions and `npm run test:e2e` for browser reproductions; see [tests](../../tests/README.md) for setup. `npm run verify:privacy` checks maintained text, but does not establish that every image is free of private information.
 

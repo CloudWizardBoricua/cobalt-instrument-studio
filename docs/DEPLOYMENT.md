@@ -1,6 +1,6 @@
 # Hosting and DevOps verification
 
-For the October 27, 2026 repository-polishing sprint, read the [fresh repository/PR audit](REPOSITORY_AUDIT.md) and [current local validation](DEMO_VALIDATION.md). The release and provider receipts below describe their recorded historical checkpoints. They do not establish deployment of the local cleanup branch or the current Netlify source revision.
+For current local verification and its limits, read [validation](DEMO_VALIDATION.md) and [engineering history](ENGINEERING_HISTORY.md). The release and provider receipts below describe their recorded historical checkpoints. They do not establish deployment of the current local working tree.
 
 _Developed by Daren Diaz_ · [GitHub repository](https://github.com/CloudWizardBoricua/cobalt-instrument-studio)
 
@@ -18,7 +18,7 @@ Version 0.2.0 is publicly hosted at two independent HTTPS endpoints. Both serve 
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | Netlify           | [cobalt-instrument-studio.netlify.app](https://cobalt-instrument-studio.netlify.app/)                                   | Primary shareable demo               |
 | GitHub Pages      | [cloudwizardboricua.github.io/cobalt-instrument-studio](https://cloudwizardboricua.github.io/cobalt-instrument-studio/) | Independent backup                   |
-| GitHub repository | [CloudWizardBoricua/cobalt-instrument-studio](https://github.com/CloudWizardBoricua/cobalt-instrument-studio)           | Public source; default branch `main` |
+| GitHub repository | [CloudWizardBoricua/cobalt-instrument-studio](https://github.com/CloudWizardBoricua/cobalt-instrument-studio)           | Source and workflow repository; currently private |
 
 Current [production HTTP/deployment checks](v020-production-validation.json) verify both provider source commits, entries, four built assets per origin, and direct report downloads. PDF and DOCX bytes match the visually reviewed files on both hosts. Netlify's provider-injected interface script is recorded separately from repository-built assets. These checks establish observed access and byte identity, not future availability.
 
@@ -35,6 +35,8 @@ At that older checkpoint, real-clock browser checks passed 10 check groups on ea
 The [earlier PR #1 production HTTP/deployment record](workflow-production-validation.json) verifies main `453ea4a126fab0a44f4345871b401a5c11fbce86`. Its [production browser checks](workflow-production-browser.json) passed 12/12 tests per origin, covering five scenarios, invalid-sample protection/recovery, oil-pressure escalation, device properties, controls, and 18 application combinations. This record describes the earlier six-slot workspace before the five cockpit pages. Historical evidence is retained without rewriting its source or counts.
 
 ## Build and deployment paths
+
+`public/` contains only files intended for every visitor: the favicon and stable PDF/DOCX report downloads. Vite copies this directory into `dist/` and `dist-pages/`; maintainer documentation belongs under `docs/`, not in the published asset tree. `scripts/sync-reports.mjs` copies reviewed report bytes from `docs/` into `public/reports/` before each build. Preserve the report filenames and base-relative URLs when reorganizing documentation.
 
 `npm run build` creates Netlify-compatible root assets in `dist`. Netlify's existing repository integration builds `main` with that command and publishes `dist`. `npm run build:pages` creates project-relative assets in `dist-pages` with base `/cobalt-instrument-studio/`. Each build includes `reports/Cobalt_Engineering_Report.pdf` and its DOCX counterpart. Navigation changes local view state, so no app routes or rewrites are required.
 

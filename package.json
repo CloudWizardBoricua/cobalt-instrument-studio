@@ -13,6 +13,7 @@
     "build": "node scripts/sync-reports.mjs && tsc --noEmit && vite build",
     "build:pages": "node scripts/build-pages.mjs",
     "preview": "vite preview --host 127.0.0.1",
+    "audit:dependencies": "npm audit --audit-level=high",
     "verify:privacy": "node scripts/verify-privacy.mjs",
     "verify:workflows": "node scripts/verify-config.mjs",
     "verify:paths": "node scripts/verify-source-paths.mjs",

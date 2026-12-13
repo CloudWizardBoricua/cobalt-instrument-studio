@@ -69,6 +69,19 @@ const workflowFixture = (source: string) => {
 };
 // These negative fixtures reject unsafe configuration; they do not execute GitHub Actions.
 describe("workflow validation and publication boundaries", () => {
+  it("keeps the Netlify static-host policy and environment template safe", () => {
+    const netlify = readFileSync("netlify.toml", "utf8");
+    expect(netlify).toContain("Content-Security-Policy");
+    expect(netlify).toContain("frame-ancestors 'none'");
+    expect(netlify).toContain("style-src 'self' 'unsafe-inline'");
+    expect(netlify).toContain("X-Content-Type-Options");
+
+    const envExample = readFileSync(".env.example", "utf8");
+    expect(envExample).toContain("VITE_BASE_PATH=/");
+    expect(envExample).not.toMatch(
+      /(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/,
+    );
+  });
   it("accepts the complete existing-path workflow contract", () =>
     expect(verifyWorkflowDirectory().requiredCheck).toBe("CI verification"));
   it("rejects mutable action references", () =>

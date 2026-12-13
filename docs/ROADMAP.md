@@ -19,7 +19,7 @@ The planning review inspected clean main **b92b1f736aa2bab91438ba687fa7b31d64748
 | Application | Seeded simulation, validated telemetry, bounded history/events, alarm acknowledgment and five device-preview pages | Preserve the deterministic demo as a regression fixture and training mode. |
 | Local checks | TypeScript, workflow verification, and privacy/content verification passed; the latter inspected 108 text files | Re-run relevant checks for each implementation change rather than inheriting these results. |
 | Unit tests | The initial run passed 98 of 100 tests. One Windows junction fixture failed during sandbox setup; its isolated three-test suite subsequently passed. One workflow fixture failed because an LF-only replacement did not match the CRLF checkout | Fix fixture portability before using a green baseline as a phase gate. Do not describe the initial full suite as passing. |
-| Dependency review | The audit reported three development-package entries: two critical and one moderate across Vitest, @vitest/mocker, and tinypool. The production-only audit reported zero entries | Evaluate the advisory chain, update compatible tooling, and re-run checks. Exploit reachability was not established, and zero reported production entries is not a security guarantee. |
+| Dependency review | The historical audit reported three development-package entries: two critical and one moderate across Vitest, @vitest/mocker, and tinypool. Following the Vitest 5.0.5 update, the 2026-12-13 full local audit reported zero vulnerabilities | Recheck advisories on dependency changes. A clean audit is a point-in-time result, not a guarantee of security. |
 | Delivery | Locked installs, pinned Actions, restricted workflow permissions, artifact hashes, and release archive verification already exist | Extend this tested-artifact process to the installed product. |
 | Hosting | GitHub Pages uses the successful CI artifact; Netlify rebuilds main separately | Public demo hosting remains distinct from the offline HMI runtime. |
 
@@ -27,7 +27,7 @@ Source anchors: [workflow fixture](../tests/deployment-workflows.test.ts), [junc
 
 The existing [v0.2.0 local evidence](validation-evidence.json), [main CI evidence](v020-main-ci-validation.json), [release receipts](v020-release-validation.json), and [engineering reports](../README.md#reports-and-publication-evidence) remain frozen historical checkpoints. The planning review did not re-run the browser suite, hardware tests, or deployment verification. Historical counts and screenshots must not be presented as evidence for the proposed HMI.
 
-Later repository polishing corrected the newline-sensitive fixture, documented the junction requirement and passed all 100 unit and 17 browser tests locally. Dependency updates, ordinary-output separation and fresh Linux validation of that branch remain outstanding; Phase 0 is not fully complete. See [current sprint validation](DEMO_VALIDATION.md).
+Later repository polishing corrected the newline-sensitive fixture, documented the junction requirement and passed the updated unit/browser suites locally. The 2026-12-13 Linux validation passed 101 unit and 17 browser tests, both builds, and full dependency audit. Ordinary-output separation and hosted CI validation for the local final-preparation changes remain outstanding; Phase 0 is not fully complete. See [current sprint validation](DEMO_VALIDATION.md).
 
 ## Integration requirements
 

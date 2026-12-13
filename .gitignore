@@ -9,5 +9,15 @@ playwright-report/
 .env.*
 !.env.example
 *.log
+*.pid
+*.seed
+*.pem
+*.key
+*.p12
+*.pfx
+coverage/
+.cache/
+.DS_Store
+Thumbs.db
 __pycache__/
 build-verification.json

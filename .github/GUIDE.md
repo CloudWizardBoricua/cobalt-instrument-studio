@@ -2,7 +2,7 @@
 
 This file is named `GUIDE.md` because GitHub gives a README in `.github` priority over the repository's root README. The project showcase belongs at the root; this guide documents automation. See [GitHub's README selection rules](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
 
-GitHub reads this directory for issue forms, PR guidance, dependency proposals and Actions workflows. Keep its conventional paths: moving them can silently disable platform behavior. [Repository home](../README.md) · [Current audit](../docs/REPOSITORY_AUDIT.md)
+GitHub reads this directory for issue forms, PR guidance, dependency proposals and Actions workflows. Keep its conventional paths: moving them can silently disable platform behavior. [Repository home](../README.md) · [Current validation](../docs/DEMO_VALIDATION.md)
 
 ```mermaid
 flowchart LR

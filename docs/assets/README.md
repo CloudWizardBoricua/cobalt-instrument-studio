@@ -39,7 +39,7 @@ assets/
 └── workspace-desktop.png        # Display properties and accepted-data workspace
 ```
 
-The [component guide](../../src/components/README.md) explains the rendered surfaces; [DESIGN_QA.md](../DESIGN_QA.md) describes the earlier device-page comparison and its limitations. New Product Design observations belong in [DEMO_USABILITY.md](../DEMO_USABILITY.md), with their own fresh captures, instead of silently replacing the old report images.
+The [component guide](../../src/components/README.md) explains the rendered surfaces. Current Product Design observations belong in [DEMO_USABILITY.md](../DEMO_USABILITY.md), with their own captures, instead of silently replacing retained report images.
 
 From the project root, `npm run test:e2e` captures selected screens and measurements and `npm run verify:static -- --skip-build` exercises the two completed builds. These commands can overwrite approved PNG paths. Review generated images before deliberately updating documentation; a test pass does not automatically justify replacing historical evidence. `npm run verify:privacy` checks text but cannot establish the privacy or visual correctness of PNG contents.
 
