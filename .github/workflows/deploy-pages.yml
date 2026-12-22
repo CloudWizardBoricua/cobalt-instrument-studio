@@ -62,7 +62,7 @@ jobs:
         run: node scripts/check-pages-source.mjs
       - name: Upload the tested Pages output without rebuilding it
         if: steps.current.outputs.current == 'true'
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: .local/verified-pages/dist-pages
           retention-days: 1
